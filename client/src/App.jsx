@@ -1,8 +1,10 @@
-
 import { useEffect, useState } from 'react'
 import './App.css'
 
-const API_URL = 'http://localhost:5000/api/incidents'
+// Backend base URL. Set VITE_API_URL in client/.env to point at a deployed API.
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000'
+const API_URL = `${API_BASE_URL}/api/incidents`
+const AUTH_URL = `${API_BASE_URL}/api/auth`
 const TOKEN_STORAGE_KEY = 'incidentdesk_token'
 const USER_STORAGE_KEY = 'incidentdesk_user'
 
@@ -90,6 +92,22 @@ const filteredIncidents = incidents.filter((incident) => {
 
   return matchesSearch && matchesSeverity && matchesStatus
 })
+const statusCounts = incidents.reduce((counts, incident) => {
+  if (Object.hasOwn(counts, incident.status)) {
+    counts[incident.status] += 1
+  }
+  return counts
+}, {
+  Open: 0,
+  Investigating: 0,
+  'In Progress': 0,
+  Resolved: 0,
+  Closed: 0
+})
+// Every status is counted in exactly one card, so Open + In progress + Resolved = total.
+const openCount = statusCounts.Open
+const inProgressCount = statusCounts.Investigating + statusCounts['In Progress']
+const resolvedCount = statusCounts.Resolved + statusCounts.Closed
   const severitySummary = ['Critical', 'High', 'Medium', 'Low'].map((severity) => {
     const count = incidents.filter((incident) => incident.severity === severity).length
     return {
@@ -225,7 +243,7 @@ const filteredIncidents = incidents.filter((incident) => {
     setAuthSubmitting(true)
 
     try {
-      const response = await fetch(`http://localhost:5000/api/auth/${authMode}`, {
+      const response = await fetch(`${AUTH_URL}/${authMode}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(
@@ -748,20 +766,20 @@ useEffect(() => {
             <article className="overview-kpi">
               <span className="kpi-icon kpi-open"><span /></span>
               <span className="kpi-label">Open</span>
-              <strong>{incidents.filter((incident) => incident.status === 'Open').length}</strong>
+              <strong>{openCount}</strong>
               <small>Awaiting investigation</small>
             </article>
             <article className="overview-kpi">
               <span className="kpi-icon kpi-progress"><span /></span>
               <span className="kpi-label">In progress</span>
-              <strong>{incidents.filter((incident) => incident.status === 'In Progress').length}</strong>
-              <small>Currently being worked</small>
+              <strong>{inProgressCount}</strong>
+              <small>Investigating or being worked</small>
             </article>
             <article className="overview-kpi">
               <span className="kpi-icon kpi-resolved"><span /></span>
               <span className="kpi-label">Resolved</span>
-              <strong>{incidents.filter((incident) => incident.status === 'Resolved').length}</strong>
-              <small>Successfully resolved</small>
+              <strong>{resolvedCount}</strong>
+              <small>Resolved or closed</small>
             </article>
           </div>
 
@@ -847,17 +865,17 @@ useEffect(() => {
 
   <div className="stat-card orange">
     <p>Open</p>
-    <h2>{incidents.filter(i => i.status === 'Open').length}</h2>
+    <h2>{openCount}</h2>
   </div>
 
   <div className="stat-card purple">
     <p>In Progress</p>
-    <h2>{incidents.filter(i => i.status === 'In Progress').length}</h2>
+    <h2>{inProgressCount}</h2>
   </div>
 
   <div className="stat-card green">
     <p>Resolved</p>
-    <h2>{incidents.filter(i => i.status === 'Resolved').length}</h2>
+    <h2>{resolvedCount}</h2>
   </div>
 </div>
 
