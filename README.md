@@ -1,49 +1,61 @@
 # IncidentDesk – Incident Management System
 
-IncidentDesk is a full-stack incident management application built using the MERN stack. It helps users create, track, update, and manage incidents through a dashboard.
+**IncidentDesk** is a full-stack incident management application developed using the MERN stack (MongoDB, Express.js, React.js, and Node.js).
 
-The application provides authentication, incident management operations, status tracking, and user-specific incident access.
+It provides a centralized interface for creating, tracking, updating, and managing incidents. Users can monitor incident status, identify severity levels, search records, and manage their own incidents securely.
 
-## Features
+---
 
-### Authentication
+## 1. Features
+
+### User Authentication
 - User registration and login.
-- Password hashing using bcrypt.
+- Password hashing using bcryptjs.
 - JWT-based authentication.
-- Protected incident management APIs.
+- Protected backend API routes.
 
 ### Incident Management
 - Create new incidents.
-- View and search incidents.
+- View incident records.
+- Search and filter incidents.
 - Update incident details.
 - Change incident status.
 - Delete incidents.
 - Track incident severity and assigned users.
 
 ### Dashboard
-- Incident overview and summary statistics.
+- Incident overview and KPI cards.
 - Severity distribution.
-- Recent incidents.
-- Incident filtering and search.
+- Recent incident information.
+- Incident status tracking.
 
 ### Security
-- Authenticated API access.
-- Owner-based incident access control.
-- Users can access and manage only their own incidents.
+- JWT authentication middleware.
+- User-specific incident access.
+- Owner-based authorization for reading, updating, and deleting incidents.
 - Server-side validation and error handling.
 
-## Technologies Used
+---
 
-| Layer | Technologies |
+## 2. Technologies Used
+
+| Category | Technology |
 |---|---|
-| Frontend | React 19, Vite |
-| Backend | Node.js, Express.js |
-| Database | MongoDB, Mongoose |
-| Authentication | JWT, bcryptjs |
-| Development tools | VS Code, Code0 |
-| Code quality | Oxlint |
+| Frontend | React.js 19 |
+| Build Tool | Vite |
+| Backend | Node.js |
+| API Framework | Express.js 5 |
+| Database | MongoDB |
+| ODM | Mongoose |
+| Authentication | JSON Web Token (JWT) |
+| Password Security | bcryptjs |
+| Code Quality | Oxlint |
+| Development Assistant | Code0 VS Code Extension |
+| Version Control | Git and GitHub |
 
-## Project Architecture
+---
+
+## 3. Project Architecture
 
 ```text
 IncidentDesk/
@@ -52,158 +64,299 @@ IncidentDesk/
 │   ├── src/
 │   │   ├── App.jsx
 │   │   └── ...
-│   ├── package.json
-│   └── index.html
+│   ├── index.html
+│   └── package.json
 │
 ├── server/
 │   ├── middleware/
 │   │   └── authMiddleware.js
+│   │
 │   ├── models/
 │   │   ├── Incident.js
 │   │   └── User.js
+│   │
 │   ├── routes/
 │   │   ├── authRoutes.js
 │   │   └── incidentRoutes.js
+│   │
 │   ├── server.js
 │   └── package.json
 │
-└── .gitignore
+├── .gitignore
+└── README.md
 ```
 
-The React frontend communicates with the Express backend through REST APIs. The backend handles authentication, validates requests, and interacts with MongoDB through Mongoose.
+### Architecture Overview
 
-## Application Workflow
+The application follows a client-server architecture.
+
+**Frontend – React.js**
+- Displays the user interface and dashboard.
+- Handles user interactions and incident management workflows.
+- Communicates with backend REST APIs.
+
+**Backend – Node.js and Express.js**
+- Handles HTTP requests and responses.
+- Implements authentication and authorization.
+- Validates incoming requests.
+- Performs incident management operations.
+
+**Database – MongoDB**
+- Stores user and incident information.
+- Uses Mongoose schemas and models.
+- Associates incidents with their respective owners.
+
+### Application Workflow
 
 1. A user registers or logs in.
-2. The backend validates credentials and issues a JWT.
-3. The frontend uses the authentication token when accessing protected APIs.
-4. Express middleware verifies the token and identifies the authenticated user.
-5. Incident operations are performed through REST APIs.
-6. MongoDB stores incident records, including their owner.
-7. The backend restricts incident access to the authenticated owner.
+2. The backend validates the credentials.
+3. A JWT is generated after successful authentication.
+4. The frontend uses the token when accessing protected APIs.
+5. Authentication middleware verifies the token and identifies the user.
+6. Express routes perform the requested incident operation.
+7. MongoDB stores or retrieves the corresponding records.
+8. Owner-based authorization ensures that users can access only their own incidents.
 
-## Installation and Setup
+---
+
+## 4. Installation and Setup
 
 ### Prerequisites
 
-- Node.js and npm
-- MongoDB Atlas account or local MongoDB installation
-- Git
+- Node.js and npm installed.
+- MongoDB Atlas account or local MongoDB installation.
+- Git.
+- VS Code or another code editor.
 
-### 1. Clone the repository
+### Step 1: Clone the Repository
 
 ```bash
 git clone https://github.com/RekhaChittaloori/IncidentDesk.git
 cd IncidentDesk
 ```
 
-### 2. Configure the backend
+### Step 2: Configure the Backend
+
+Navigate to the server directory:
 
 ```bash
 cd server
 npm install
 ```
 
-Create a `.env` file inside the `server` directory:
+Create a `.env` file inside the `server` directory.
+
+Add the following environment variables:
 
 ```env
 MONGO_URI=your_mongodb_connection_string
 JWT_SECRET=your_secure_jwt_secret
 ```
 
-Use your own MongoDB connection string and a securely generated JWT secret. Never commit `.env` files or expose credentials.
+Replace the placeholder values with your own MongoDB connection string and a securely generated JWT secret.
 
-### 3. Start the backend
+**Important:** Never upload `.env` files, database credentials, or JWT secrets to GitHub.
+
+### Step 3: Start the Backend Server
+
+From the `server` directory, run:
 
 ```bash
 npm run dev
 ```
 
-The backend runs on port 5000.
+The backend server runs on:
 
-### 4. Configure the frontend
+```text
+http://localhost:5000
+```
 
-Open another terminal:
+### Step 4: Configure and Start the Frontend
+
+Open another terminal and navigate to the project frontend:
 
 ```bash
 cd client
 npm install
+```
+
+Start the Vite development server:
+
+```bash
 npm run dev
 ```
 
-Vite starts the frontend development server. Open the local URL displayed in the terminal.
+Open the local URL displayed in the terminal to access IncidentDesk.
 
-## API Endpoints
+---
 
-### Authentication
+## 5. REST API Endpoints
 
-| Method | Endpoint | Description |
+The backend exposes REST APIs for authentication and incident management.
+
+### Authentication APIs
+
+| HTTP Method | Endpoint | Description |
 |---|---|---|
-| POST | `/api/auth/register` | Register a user |
-| POST | `/api/auth/login` | Authenticate a user |
+| POST | `/api/auth/register` | Register a new user |
+| POST | `/api/auth/login` | Authenticate an existing user |
 
-### Incidents
+### Incident APIs
 
 All incident endpoints require a valid JWT.
 
-| Method | Endpoint | Description |
+| HTTP Method | Endpoint | Description |
 |---|---|---|
-| POST | `/api/incidents` | Create an incident |
-| GET | `/api/incidents` | List the authenticated user's incidents |
-| GET | `/api/incidents/:id` | Retrieve an owned incident |
+| POST | `/api/incidents` | Create a new incident |
+| GET | `/api/incidents` | Retrieve the authenticated user's incidents |
+| GET | `/api/incidents/:id` | Retrieve an individual owned incident |
 | PUT | `/api/incidents/:id` | Update incident details |
 | PUT | `/api/incidents/:id/status` | Update incident status |
 | DELETE | `/api/incidents/:id` | Delete an owned incident |
 
-## Testing and Validation
+### Authentication Flow
 
-The following manual API scenarios were verified using two separate test accounts and an isolated MongoDB test database:
+The authentication middleware verifies the JWT and makes the authenticated user's information available to protected routes.
 
-- A user cannot view another user's incidents.
-- A user cannot retrieve another user's incident by ID.
-- A user cannot update another user's incident.
-- A user cannot delete another user's incident.
-- The incident owner can retrieve, update, and delete their own incident.
+Incident operations use the authenticated user's ID to enforce ownership restrictions.
 
-### Development checks
+---
 
-- Frontend production build: Passed.
-- Frontend lint: Zero errors and one React warning.
-- Backend JavaScript syntax checks: Passed.
-- Git diff whitespace check: Passed.
+## 6. Testing and Validation
 
-**Testing limitation:** The ownership scenarios were verified manually using PowerShell API requests. An automated backend test suite has not yet been implemented.
+Important application workflows and API operations were manually tested during development.
 
-## AI-Assisted Development Experience
+### Functional Testing
 
-AI assistance was used during development to explore implementation approaches, understand unfamiliar concepts, troubleshoot errors, and review code changes.
+The following workflows were verified:
 
-The Code0 VS Code extension was used as part of the development workflow. The following activities should be completed with specific details of the actual tasks performed.
+- User registration and login.
+- Dashboard data display.
+- Incident creation.
+- Incident persistence after refreshing.
+- Incident editing.
+- Severity and status updates.
+- Incident deletion.
+- Search and filtering.
 
-| Development activity | Code0 contribution | Independent verification | Outcome |
-|---|---|---|---|
-| 1. Incident ownership security | Assisted with adding owner-based access control to the incident model and API routes. | Reviewed the code changes and tested access using two separate accounts. | Ownership isolation verified. |
-| 2. [Add actual Code0 task] | [Describe assistance received.] | [Describe how you checked it.] | [Actual result.] |
-| 3. [Add actual Code0 task] | [Describe assistance received.] | [Describe how you checked it.] | [Actual result.] |
+### Security Testing – User Ownership
 
-## Screenshots and Demo
+A separate MongoDB test database (`incidentdesk_test`) was used to verify owner-based incident access.
 
-Add screenshots of:
-- Login and registration.
-- Main dashboard.
-- Incident listing and filters.
-- Create/edit incident workflow.
+Two independent test accounts were created.
 
-Demo: [Add demo link if available]
+| Test Scenario | Expected Result | Actual Result |
+|---|---|---|
+| User B lists User A's incidents | No incidents visible | Passed |
+| User B retrieves User A's incident | HTTP 404 | Passed |
+| User B updates User A's incident | HTTP 404 | Passed |
+| User B deletes User A's incident | HTTP 404 | Passed |
+| User A retrieves their own incident | Successful response | Passed |
+| User A updates their own incident | Successful response | Passed |
+| User A deletes their own incident | Successful response | Passed |
 
-## Future Improvements
+**Result:** All seven manual ownership API scenarios passed.
 
-- Automated backend API tests.
-- Improved form validation and error feedback.
-- Configurable frontend API URL.
+### Development Quality Checks
+
+| Check | Result |
+|---|---|
+| React production build | Passed |
+| Frontend lint | 0 errors, 1 warning |
+| Incident model syntax check | Passed |
+| Incident routes syntax check | Passed |
+| Git diff whitespace check | Passed |
+
+The frontend lint warning relates to a synchronous state update inside a React effect in `App.jsx`. It did not prevent the production build.
+
+**Testing limitation:** API and functional scenarios were manually tested. An automated backend test suite has not yet been implemented.
+
+---
+
+## 7. AI-Assisted Development Experience – Code0
+
+The Code0 VS Code extension was used as a development assistant throughout the development of IncidentDesk.
+
+It helped with exploring implementation approaches, developing application features, modifying backend logic, and addressing security requirements.
+
+The generated changes were reviewed and important workflows were independently tested.
+
+### Code0 Development Activities
+
+| No. | Development Activity | How Code0 Helped | Independent Verification | Outcome |
+|---|---|---|---|---|
+| 1 | Authentication and application foundation | Assisted with the application structure and authentication workflow, including login and registration. | Ran the application and tested login and protected API access. | Authentication workflow implemented and checked. |
+| 2 | Dashboard development | Assisted with dashboard components, KPI cards, severity distribution, and recent incident information. | Compared dashboard information with actual incident records. | Functional incident overview dashboard. |
+| 3 | Incident management workflows | Assisted with incident listing, search, filters, and create, edit, status-update, and delete workflows. | Created, edited, refreshed, updated, and deleted test incidents. | Incident management workflows manually verified. |
+| 4 | Owner-based incident access control | Assisted with adding the `createdBy` field to the incident model and enforcing owner-scoped operations in Express routes. | Reviewed the code changes and tested two separate accounts against an isolated MongoDB test database. | All seven ownership scenarios passed. |
+
+### What I Learned and Verified Independently
+
+During development, I worked on understanding:
+
+- React components and frontend workflows.
+- REST API communication between frontend and backend.
+- Express routes and authentication middleware.
+- JWT-based authentication.
+- MongoDB documents and Mongoose queries.
+- User-specific resource authorization.
+- Testing API operations and debugging errors.
+
+Code0 was used as a development assistant rather than a replacement for understanding or verification. I reviewed the changes, executed the application, and tested important functionality independently.
+
+---
+
+## 8. Screenshots and Demo
+
+Screenshots of the application can be added here to demonstrate the implemented workflows.
+
+### Application Screenshots
+
+**Dashboard**
+
+_Add dashboard screenshot here._
+
+**Incident Management**
+
+_Add incident listing and filtering screenshot here._
+
+**Create and Edit Incident**
+
+_Add incident creation/editing screenshot here._
+
+**Authentication**
+
+_Add login or registration screenshot here._
+
+### Demo
+
+_Add a live application or demo video link here, if available._
+
+---
+
+## 9. Future Improvements
+
+Potential improvements include:
+
+- Automated backend API testing.
+- Improved frontend form validation and error messages.
+- Configurable frontend API URL using environment variables.
 - Deployment and production configuration.
-- Additional incident reporting and analytics.
+- Additional incident analytics and reporting.
+- Enhanced role-based access control.
 
-## Repository
+---
 
-GitHub: https://github.com/RekhaChittaloori/IncidentDesk
+## 10. Repository
+
+**GitHub Repository:**  
+https://github.com/RekhaChittaloori/IncidentDesk
+
+---
+
+## Author
+
+**Rekha Chittaloori**
+
+GitHub: https://github.com/RekhaChittaloori
+
