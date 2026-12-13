@@ -96,8 +96,6 @@ IncidentDesk/
 ├── screenshots/
 └── README.md
 
-The frontend talks to `http://localhost:5000` by default. To use a different backend, copy `client/.env.example` to `client/.env` and set `VITE_API_URL`.
-
 ```
 
 ### Architecture Overview
@@ -190,6 +188,8 @@ npm run dev
 ```
 
 Open the local URL displayed in the terminal to access IncidentDesk.
+
+The frontend talks to `http://localhost:5000` by default. To use a different backend, copy `client/.env.example` to `client/.env` and set `VITE_API_URL`.
 
 ---
 
@@ -327,7 +327,6 @@ Code0 was used as a development assistant. The initial application and core CRUD
 Potential improvements include:
 - Automated backend API testing.
 - Improved frontend form validation and error messages.
-- Configurable frontend API URL using environment variables.
 - Deployment and production configuration.
 - Additional incident analytics and reporting.
 - Enhanced role-based access control.
