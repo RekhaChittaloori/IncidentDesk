@@ -6,6 +6,14 @@ It provides a centralized interface for creating, tracking, updating, and managi
 
 ---
 
+## Problem It Solves
+
+When something breaks in production, engineering teams often track it across chat threads, personal notes, and spreadsheets. Nobody has one reliable view of what is broken, how severe it is, and who is dealing with it.
+
+IncidentDesk gives each user a single place to log an incident (title, affected service, severity, description), move it through a status workflow (Open, Investigating, In Progress, Resolved, Closed), and see an at-a-glance dashboard. Every user sees only their own incidents.
+
+---
+
 ## 1. Features
 
 ### User Authentication
@@ -21,7 +29,8 @@ It provides a centralized interface for creating, tracking, updating, and managi
 - Update incident details.
 - Change incident status.
 - Delete incidents.
-- Track incident severity and assigned users.
+- Track incident severity (Critical, High, Medium, Low).
+- Assignee is stored and shown in the table (see Known Limitations).
 
 ### Dashboard
 - Incident overview and KPI cards.
@@ -261,11 +270,16 @@ The frontend lint warning relates to a synchronous state update inside a React e
 
 ---
 
-## 7. Code0 Development Report
+## 7. AI Development Experience (Code0)
 
-The [Code0 Development Report](docs/CODE0_DEVELOPMENT_REPORT.md) describes four scoped Code0-assisted activities, independent review and testing, learning outcomes, and testing limitations.
+Code0 was used as a development assistant. The initial application and core CRUD functionality existed before Code0 was introduced; Code0 was used afterwards for the four scoped tasks below. Its output was reviewed and checked before being kept. Full details are in the [Code0 Development Report](docs/CODE0_DEVELOPMENT_REPORT.md).
 
-The initial application and core CRUD functionality existed before Code0 was introduced.
+| # | Task | How Code0 helped | What I verified independently | Outcome |
+|---|---|---|---|---|
+| 1 | Login and registration UI | Generated forms with switching, basic validation, error messages, and responsive styling. | Reviewed in the running app. No separate test record. | Login and registration screens added. |
+| 2 | JWT integration and session handling | Stored the token, restored the session on refresh, sent the bearer token on requests, added logout, cleared the session on HTTP 401. | Register, login, logout, and refresh-restores-session checked manually. | Authenticated sessions work. |
+| 3 | Dashboard and incident UI redesign | Redesigned the UI as a responsive dashboard with KPI cards, severity chart, filters, and incident actions. | UI reviewed in the browser. No per-interaction test record. | Cohesive dashboard UI. |
+| 4 | Owner-scoped incident authorization | Implemented `createdBy` ownership and scoped every query to the logged-in user. | Two accounts tested against `incidentdesk_test`: 7 of 7 scenarios passed. | Users can only access their own incidents. |
 
 ---
 
@@ -293,7 +307,19 @@ The initial application and core CRUD functionality existed before Code0 was int
 
 ---
 
-## 9. Future Improvements
+## 9. Known Limitations
+
+- There is no automated test suite yet; testing was manual (see section 6).
+- Status changes are not restricted: an incident can move from any status to any other.
+- The assignee is shown in the table, but the UI has no field to set it.
+- The `role` field (Admin or User) is stored but not used for authorization yet.
+- The JWT is stored in `localStorage`, and auth routes have no rate limiting.
+- The frontend is mostly one large component file (`App.jsx`) and has one lint warning.
+- The frontend uses a hardcoded backend URL (`http://localhost:5000`), and the app is not deployed.
+
+---
+
+## 10. Future Improvements
 
 Potential improvements include:
 - Automated backend API testing.
@@ -305,7 +331,7 @@ Potential improvements include:
 
 ---
 
-## 10. Repository
+## 11. Repository
 
 **GitHub Repository:**
 
@@ -320,9 +346,3 @@ https://github.com/RekhaChittaloori/IncidentDesk
 GitHub: https://github.com/RekhaChittaloori
 
 ---
-
-## Code0 Development Report
-
-The [Code0 Development Report](docs/CODE0_DEVELOPMENT_REPORT.md) describes four Code0-assisted development activities, independent verification, learning outcomes, and testing limitations.
-
-The initial application and core CRUD functionality existed before Code0 was introduced.
