@@ -6,12 +6,27 @@ const router = express.Router();
 const authMiddleware = require("../middleware/authMiddleware");
 
 router.use(authMiddleware);
+
+router.use((req, res, next) => {
+    const userId = req.user && req.user.userId;
+
+    if (typeof userId !== "string" || !/^[a-fA-F0-9]{24}$/.test(userId)) {
+        return res.status(401).json({
+            success: false,
+            message: "Invalid authenticated user"
+        });
+    }
+
+    next();
+});
+
 // Create a new incident
 router.post("/", async (req, res) => {
     try {
         const { title, description, service, severity, assignedTo } = req.body;
 
         const incident = new Incident({
+            createdBy: req.user.userId,
             title,
             description,
             service,
@@ -38,7 +53,7 @@ router.post("/", async (req, res) => {
 // Get all incidents
 router.get("/", async (req, res) => {
     try {
-        const incidents = await Incident.find().sort({ createdAt: -1 });
+        const incidents = await Incident.find({ createdBy: req.user.userId }).sort({ createdAt: -1 });
 
         res.status(200).json({
             success: true,
@@ -48,6 +63,33 @@ router.get("/", async (req, res) => {
 
     } catch (error) {
         res.status(500).json({
+            success: false,
+            message: error.message
+        });
+    }
+});
+
+// Get one incident owned by the authenticated user
+router.get("/:id", async (req, res) => {
+    try {
+        const incident = await Incident.findOne({
+            _id: req.params.id,
+            createdBy: req.user.userId
+        });
+
+        if (!incident) {
+            return res.status(404).json({
+                success: false,
+                message: "Incident not found"
+            });
+        }
+
+        res.status(200).json({
+            success: true,
+            data: incident
+        });
+    } catch (error) {
+        res.status(400).json({
             success: false,
             message: error.message
         });
@@ -75,8 +117,8 @@ router.put("/:id/status", async (req, res) => {
             });
         }
 
-        const updatedIncident = await Incident.findByIdAndUpdate(
-            req.params.id,
+        const updatedIncident = await Incident.findOneAndUpdate(
+            { _id: req.params.id, createdBy: req.user.userId },
             { status },
             { new: true, runValidators: true }
         );
@@ -106,9 +148,10 @@ router.put("/:id/status", async (req, res) => {
 // Delete an incident
 router.delete("/:id", async (req, res) => {
     try {
-        const deletedIncident = await Incident.findByIdAndDelete(
-            req.params.id
-        );
+        const deletedIncident = await Incident.findOneAndDelete({
+            _id: req.params.id,
+            createdBy: req.user.userId
+        });
 
         if (!deletedIncident) {
             return res.status(404).json({
@@ -137,8 +180,8 @@ router.put("/:id", async (req, res) => {
     try {
         const { title, description, service, severity } = req.body;
 
-        const updatedIncident = await Incident.findByIdAndUpdate(
-            req.params.id,
+        const updatedIncident = await Incident.findOneAndUpdate(
+            { _id: req.params.id, createdBy: req.user.userId },
             {
                 title,
                 description,

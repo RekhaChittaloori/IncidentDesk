@@ -3,6 +3,13 @@ const mongoose = require("mongoose");
 
 const incidentSchema = new mongoose.Schema(
     {
+        createdBy: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "User",
+            required: true,
+            index: true
+        },
+
         title: {
             type: String,
             required: [true, "Incident title is required"],
