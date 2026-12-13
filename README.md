@@ -95,6 +95,9 @@ IncidentDesk/
 │   └── CODE0_DEVELOPMENT_REPORT.md
 ├── screenshots/
 └── README.md
+
+The frontend talks to `http://localhost:5000` by default. To use a different backend, copy `client/.env.example` to `client/.env` and set `VITE_API_URL`.
+
 ```
 
 ### Architecture Overview
@@ -315,7 +318,7 @@ Code0 was used as a development assistant. The initial application and core CRUD
 - The `role` field (Admin or User) is stored but not used for authorization yet.
 - The JWT is stored in `localStorage`, and auth routes have no rate limiting.
 - The frontend is mostly one large component file (`App.jsx`) and has one lint warning.
-- The frontend uses a hardcoded backend URL (`http://localhost:5000`), and the app is not deployed.
+- The application has not been deployed; it runs locally.
 
 ---
 
