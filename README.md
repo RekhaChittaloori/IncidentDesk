@@ -318,3 +318,11 @@ https://github.com/RekhaChittaloori/IncidentDesk
 **Rekha Chittaloori**
 
 GitHub: https://github.com/RekhaChittaloori
+
+---
+
+## Code0 Development Report
+
+The [Code0 Development Report](docs/CODE0_DEVELOPMENT_REPORT.md) describes four Code0-assisted development activities, independent verification, learning outcomes, and testing limitations.
+
+The initial application and core CRUD functionality existed before Code0 was introduced.
